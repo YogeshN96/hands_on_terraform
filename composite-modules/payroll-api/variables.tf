@@ -1,28 +1,30 @@
 variable "bucket_name" {
-  type = string
+  description = "S3 bucket name"
+  type        = string
 }
 
 variable "function_name" {
-  type = string
-}
-
-variable "lambda_filename" {
-  type = string
+  description = "Lambda function name"
+  type        = string
 }
 
 variable "lambda_handler" {
-  type = string
+  description = "Lambda handler"
+  type        = string
 }
 
 variable "lambda_runtime" {
-  type = string
+  description = "Lambda runtime"
+  type        = string
 }
 
 variable "lambda_role_arn" {
-  type = string
+  description = "Lambda execution role ARN"
+  type        = string
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Common resource tags"
+  type        = map(string)
+  default     = {}
 }

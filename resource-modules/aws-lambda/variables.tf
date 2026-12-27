@@ -1,24 +1,25 @@
 variable "function_name" {
-  type = string
-}
-
-variable "filename" {
-  type = string
+  description = "Name of the Lambda function"
+  type        = string
 }
 
 variable "handler" {
-  type = string
+  description = "Lambda function handler"
+  type        = string
 }
 
 variable "runtime" {
-  type = string
+  description = "Lambda runtime"
+  type        = string
 }
 
 variable "lambda_role_arn" {
-  type = string
+  description = "IAM role ARN for Lambda execution"
+  type        = string
 }
 
 variable "tags" {
-  type    = map(string)
-  default = {}
+  description = "Resource tags"
+  type        = map(string)
+  default     = {}
 }
