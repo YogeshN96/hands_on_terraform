@@ -16,4 +16,6 @@ terraform {
 
   }
 
+  backend "s3" {}
+
 }

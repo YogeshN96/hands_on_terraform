@@ -1,3 +1,21 @@
+locals {
+  aws_account_id = data.aws_caller_identity.this.account_id
+  aws_region     = data.aws_region.this.name
+  env = var.env
+  adp_landing_restricted_bucket_name = "adp-${var.env}-${local.aws_account_id}-${local.aws_region}-landing-restricted"
+  module_tag = {
+    "IaC_module_name" = "payroll-api"
+  }
+  tags = merge(var.tags, local.module_tag)
+}
+
+module "adp-landing-restricted-bucket" {
+  source = "../../resource-modules/s3"
+  bucket_name = local.adp_landing_restricted_bucket_name
+  tags = local.tags
+  
+}
+
 module "s3" {
 
   source = "../../resource-modules/s3"
