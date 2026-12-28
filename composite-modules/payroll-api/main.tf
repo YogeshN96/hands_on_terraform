@@ -14,6 +14,7 @@ module "adp-landing-restricted-bucket" {
   bucket_name = local.adp_landing_restricted_bucket_name
   tags = local.tags
   
+  
 }
 
 module "s3" {
