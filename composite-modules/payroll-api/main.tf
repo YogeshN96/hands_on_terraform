@@ -12,8 +12,9 @@ locals {
 module "adp-landing-restricted-bucket" {
   source = "../../resource-modules/s3"
   bucket_name = local.adp_landing_restricted_bucket_name
+  should_create_bucket_policy = true
+  policy_folder = "adp-landing-restricted"
   tags = local.tags
-  
   
 }
 
