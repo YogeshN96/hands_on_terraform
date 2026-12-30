@@ -29,25 +29,25 @@ variable "policy_folder" {
 variable "block_public_acls" {
   description = "Whether to block public ACLs"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "block_public_policy" {
   description = "Whether to block public bucket policies"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "ignore_public_acls" {
   description = "Whether to ignore public ACLs"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "restrict_public_buckets" {
   description = "Whether to restrict public buckets"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "has_access_for_macie" {
