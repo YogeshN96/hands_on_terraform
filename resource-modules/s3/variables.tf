@@ -55,3 +55,21 @@ variable "has_access_for_macie" {
   type        = bool
   default     = false
 }
+
+variable "object_ownership" {
+  description = "The object ownership setting for the S3 bucket"
+  type        = string
+  default     = "BucketOwnerEnforced"
+}
+
+variable "acl" {
+  description = "The canned ACL to apply to the S3 bucket"
+  type        = string
+  default     = "private"
+}
+
+variable "versioning_status" {
+  description = "The versioning status for the S3 bucket"
+  type        = string
+  default     = "Enabled"
+}

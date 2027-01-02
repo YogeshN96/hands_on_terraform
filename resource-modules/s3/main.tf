@@ -65,3 +65,30 @@ resource "aws_s3_bucket_policy" "bucket_policy" {
   bucket = aws_s3_bucket.bucket.id
   policy = data.aws_iam_policy_document.combined_policy.json
 }
+
+resource "aws_s3_bucket_acl" "acl" { 
+  count = var.object_ownership != "BucketOwnerEnforced" ? 1 : 0
+  bucket = aws_s3_bucket.bucket.id
+  acl = var.acl 
+  depends_on = [
+    aws_s3_bucket.bucket,
+    aws_s3_bucket_ownership_controls.ownership_controls
+  ]
+}
+
+resource "aws_s3_bucket_versioning" "versioning" {
+  bucket = aws_s3_bucket.bucket.id
+  versioning_configuration {
+    status = var.versioning_status
+  }
+}
+
+resource "aws_s3_bucket_ownership_controls" "owner_control" {
+  bucket = aws_s3_bucket.bucket.id
+  depends_on = [
+    aws_s3_bucket_public_access_block.block_public_access
+  ]
+  rule {
+    object_ownership = var.object_ownership
+  }
+}
