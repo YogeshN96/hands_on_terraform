@@ -72,7 +72,7 @@ resource "aws_s3_bucket_acl" "acl" {
   acl = var.acl 
   depends_on = [
     aws_s3_bucket.bucket,
-    aws_s3_bucket_ownership_controls.ownership_controls
+    aws_s3_bucket_ownership_controls.owner_control
   ]
 }
 
